@@ -56,52 +56,6 @@ if ($hassiteconfig) {
         1
     ));
 
-    $activetheme = $CFG->theme;
-    $themedir = core_component::get_plugin_directory('theme', $activetheme);
-    $templatepath = $themedir . '/templates/tool_usertours/tourstep.mustache';
-    $isdeployed = file_exists($templatepath);
-
-    $deployurl = new moodle_url('/local/tourstyler/deploy.php', [
-        'action' => 'deploy',
-        'sesskey' => sesskey(),
-    ]);
-    $removeurl = new moodle_url('/local/tourstyler/deploy.php', [
-        'action' => 'remove',
-        'sesskey' => sesskey(),
-    ]);
-
-    if ($isdeployed) {
-        $alertclass = 'alert alert-success';
-        $statushtml = html_writer::tag('p', get_string('status_deployed', 'local_tourstyler', $activetheme));
-        $redeploybtn = html_writer::link(
-            $deployurl,
-            get_string('redeploybtn', 'local_tourstyler'),
-            ['class' => 'btn btn-secondary me-2']
-        );
-        $removebtn = html_writer::link(
-            $removeurl,
-            get_string('removebtn', 'local_tourstyler'),
-            ['class' => 'btn btn-outline-danger']
-        );
-        $buttonshtml = $redeploybtn . $removebtn;
-    } else {
-        $alertclass = 'alert alert-warning';
-        $statushtml = html_writer::tag('p', get_string('status_not_deployed', 'local_tourstyler', $activetheme));
-        $buttonshtml = html_writer::link(
-            $deployurl,
-            get_string('deploybtn', 'local_tourstyler'),
-            ['class' => 'btn btn-primary']
-        );
-    }
-
-    $deployhtml = html_writer::div($statushtml . $buttonshtml, $alertclass);
-
-    $settings->add(new admin_setting_heading(
-        'local_tourstyler/deployheading',
-        get_string('deployheading', 'local_tourstyler'),
-        $deployhtml
-    ));
-
     $resolvetourstr = static function(string $value): string {
         $trimmed = trim($value);
         if ($trimmed === '') {
